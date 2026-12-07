@@ -21,7 +21,7 @@ const EditableItemHeader = ({
           {content}
         </h2>
         {showEditButton ? (
-          <EditButton style={{ marginTop: '-.35rem' }} onClick={onClickEdit} />
+          <EditButton className="custom-editable-item-edit-btn" onClick={onClickEdit} />
         ) : null}
       </div>
       {showVisibility && isVisibilityEnabled ? <p className="mb-0"><Visibility to={visibility} /></p> : null}

@@ -18,7 +18,6 @@ const CustomStatefulButton = (props) => {
         type="submit"
         size="sm"
         variant="primary"
-        style={{ marginRight: '0.5rem' }}
         state={buttonState}
         labels={{
           default: intl.formatMessage(messages['profile.formcontrols.button.save']),

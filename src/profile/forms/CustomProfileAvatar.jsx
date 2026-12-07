@@ -43,8 +43,7 @@ class CustomProfileAvatar extends React.Component {
   renderPending() {
     return (
       <div
-        className="position-absolute w-100 h-100 d-flex justify-content-center align-items-center rounded-circle"
-        style={{ backgroundColor: 'rgba(0,0,0,.65)' }}
+        className="position-absolute w-100 h-100 d-flex justify-content-center align-items-center rounded-circle custom-profile-avatar-pending"
       >
         <div className="spinner-border text-primary" role="status" />
       </div>
@@ -120,8 +119,7 @@ class CustomProfileAvatar extends React.Component {
     ) : (
       <img
         data-hj-suppress
-        className="w-100 h-100 d-block rounded-circle overflow-hidden"
-        style={{ objectFit: 'cover' }}
+        className="w-100 h-100 d-block rounded-circle overflow-hidden custom-profile-avatar-img"
         alt={intl.formatMessage(messages['profile.image.alt.attribute'])}
         src={this.props.src}
       />

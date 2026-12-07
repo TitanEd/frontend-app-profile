@@ -97,26 +97,33 @@
     @include card-style2;
     padding: 1rem;
 
+    // R3: title left + Edit/Cancel/Add right on one row at all widths (no column stack).
     .card-section-header {
         display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
         justify-content: space-between;
         align-items: center;
+        gap: var(--pgn-spacing-spacer-2, 0.5rem);
         margin-bottom: 1rem;
+        width: 100%;
 
         .card-section-title {
             @include section-title-style1;
             margin: 0;
-            flex: 1;
+            flex: 1 1 auto;
+            min-width: 0;
+            text-align: left;
         }
 
         .edit-button {
+            flex: 0 0 auto;
+            align-self: center;
             font-size: var(--pgn-typography-font-size-sm);
             padding: var(--pgn-spacing-spacer-2, 0.5rem) var(--pgn-spacing-spacer-3, 1rem);
             border-radius: var(--pgn-size-border-radius-base);
-            margin-left: auto;
+            margin-left: 0;
         }
-
-
     }
 
     .card-section-title {
@@ -133,26 +140,35 @@
     display: none !important;
 }
 
-// Personal Information Grid Layout
+// Personal Information Grid Layout (R1/R3): phones 1-col; tablet+ 2-col; left-aligned.
 .personal-info-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
     padding: 1rem 0;
+    width: 100%;
+    text-align: left;
 
     .info-column {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        text-align: center;
+        align-items: flex-start;
+        text-align: left;
+        min-width: 0;
 
         .info-label {
             font-size: var(--pgn-typography-font-size-h6-base);
             font-weight: var(--pgn-typography-font-weight-semi-bold);
             color: var(--text-muted, var(--pgn-color-text-light));
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: var(--pgn-spacing-spacer-2, 0.5rem);
+            // Tight tracking so long labels (e.g. PRIMARY LANGUAGE SPOKEN) stay ≤2 lines on phones.
+            letter-spacing: 0.02em;
+            margin-bottom: var(--pgn-spacing-spacer-1, 0.25rem);
+            text-align: left;
+            max-width: 100%;
+            overflow-wrap: break-word;
+            word-break: normal;
+            hyphens: manual;
         }
 
         .info-value {
@@ -161,17 +177,33 @@
             color: var(--text-primary, var(--pgn-color-text-base));
             line-height: var(--pgn-typography-line-height-base, 1.2);
             word-break: break-word;
+            overflow-wrap: anywhere;
+            text-align: left;
+            max-width: 100%;
         }
 
+        // ADD social links: left-aligned, normal-case button-link (matches other profile links).
         .add-link {
+            display: inline-block;
+            align-self: flex-start;
+            margin: 0;
+            padding: 0;
             color: var(--primary, var(--pgn-color-primary-base));
             font-weight: var(--pgn-typography-font-weight-semi-bold);
-            cursor: pointer;
+            font-size: var(--pgn-typography-font-size-base);
+            text-transform: none;
+            letter-spacing: normal;
             text-decoration: underline;
+            text-align: left;
+            cursor: pointer;
+            background: none;
+            border: 0;
+            box-shadow: none;
 
             &:hover,
             &:focus {
                 color: var(--primary-hover, var(--pgn-color-primary-300));
+                text-decoration: underline;
             }
         }
 
@@ -179,6 +211,11 @@
             color: var(--pgn-color-success-base);
             font-weight: var(--pgn-typography-font-weight-semi-bold);
         }
+    }
+
+    @media (min-width: 576px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--pgn-spacing-spacer-3-5, 1.25rem) var(--pgn-spacing-spacer-4, 1.5rem);
     }
 }
 
@@ -277,6 +314,12 @@
         .btn-sm {
             padding: var(--pgn-spacing-spacer-2, 0.5rem) var(--pgn-spacing-spacer-3, 1rem) !important;
         }
+
+        // Was inline style on StatefulButton (QA-18-profile).
+        > .btn:first-child,
+        > .pgn__stateful-btn {
+            margin-right: 0.5rem;
+        }
     }
 
     .list-unstyled {
@@ -334,6 +377,15 @@
         border-radius: 50%;
     }
 
+    // Was inline styles on CustomProfileAvatar (QA-18-profile); look unchanged.
+    .custom-profile-avatar-pending {
+        background-color: rgba(0, 0, 0, 0.65);
+    }
+
+    .custom-profile-avatar-img {
+        object-fit: cover;
+    }
+
     .profile-avatar-menu-container {
         overflow: hidden;
         border-radius: 50%;
@@ -367,7 +419,9 @@
             padding: var(--pgn-spacing-spacer-1, 0.25rem) var(--pgn-spacing-spacer-2, 0.5rem) !important;
             font-size: var(--pgn-typography-font-size-sm) !important;
             line-height: var(--pgn-typography-line-height-base, 1.2) !important;
-            white-space: nowrap;
+            white-space: normal;
+            text-align: center;
+            overflow-wrap: anywhere;
             border-radius: var(--pgn-size-btn-border-radius-sm, var(--pgn-size-border-radius-sm)) !important;
         }
 
@@ -378,11 +432,11 @@
         }
     }
 
-    // Verawood enlarged the mobile avatar to 7.5rem; Sumac used 5rem below md (9rem above, set earlier).
+    // Mobile avatar 7.5rem (Verawood size): the Upload / Change label needs the room; 5rem cut it.
     @media (max-width: 767.98px) {
         .profile-avatar {
-            width: 5rem;
-            height: 5rem;
+            width: 7.5rem;
+            height: 7.5rem;
         }
 
         .profile-avatar-menu-container {
@@ -392,7 +446,7 @@
 
             .custom-profile-avatar-action-btn {
                 padding: var(--pgn-spacing-spacer-1, 0.25rem) var(--pgn-spacing-spacer-2, 0.5rem) !important;
-                font-size: var(--pgn-typography-font-size-h6-base) !important;
+                font-size: var(--pgn-typography-font-size-xs, 0.75rem) !important;
             }
         }
     }
@@ -418,12 +472,17 @@
     }
 }
 
+// Edit-form field header Edit control — was inline marginTop (QA-18-profile).
+.editable-item-header {
+    .custom-editable-item-edit-btn {
+        margin-top: -0.35rem;
+    }
+}
+
 // Responsive design for mobile — 768px = --pgn-size-breakpoint-md
 // (custom props cannot be used in @media queries).
 @media (max-width: 768px) {
     .personal-info-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: var(--pgn-spacing-spacer-3-5, 1.25rem);
         padding: var(--pgn-spacing-spacer-2, 0.5rem) 0;
 
         .info-column {
@@ -434,16 +493,6 @@
             .info-value {
                 font-size: var(--pgn-typography-font-size-sm);
             }
-        }
-    }
-
-    .card-section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--pgn-spacing-spacer-3, 1rem);
-
-        .edit-button {
-            align-self: flex-end;
         }
     }
 
@@ -610,4 +659,61 @@
 .card-section-content:has(> .personal-info-grid, > .about-me-content, > .certificates-content) {
     padding-top: var(--pgn-spacing-spacer-3);
     padding-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- UI-111-profile: customizable select
+ *
+ * Chrome/Edge 135+: the open option list uses brand colours. Firefox/Safari keep the
+ * native OS picker (cannot be styled). The closed control keeps its existing border,
+ * radius, padding, height and font — only appearance opts into base-select.
+ */
+@supports (appearance: base-select) {
+  .tels-custom-profile select {
+    appearance: base-select;
+    font-style: normal;
+  }
+
+  .tels-custom-profile select::picker(select) {
+    appearance: base-select;
+    border: 1px solid var(--pgn-color-border, var(--pgn-color-light-400));
+    border-radius: .5rem;
+    background: var(--pgn-color-bg-base);
+    padding: .25rem;
+    box-shadow: var(--pgn-elevation-box-shadow-down-2);
+    max-height: 50vh;
+  }
+
+  .tels-custom-profile select option {
+    padding: .5rem .75rem;
+    border-radius: .375rem;
+    color: var(--pgn-color-text-base);
+    font-style: normal;
+  }
+
+  .tels-custom-profile select option:hover,
+  .tels-custom-profile select option:focus-visible {
+    background: var(--pgn-color-primary-100, var(--pgn-color-light-200));
+  }
+
+  .tels-custom-profile select option:checked {
+    background: var(--pgn-color-primary-base);
+    color: var(--pgn-color-btn-text-primary, var(--pgn-color-white));
+    font-weight: 600;
+  }
+
+  .tels-custom-profile select option::checkmark {
+    display: none;
+  }
+
+  /* Paragon/Bootstrap paint the chevron via background-image — hide the UA picker-icon. */
+  .tels-custom-profile select.form-control::picker-icon,
+  .tels-custom-profile select.custom-select::picker-icon,
+  .tels-custom-profile select.pgn__form-control::picker-icon {
+    display: none;
+  }
+
+  /* Selects without a background-image chevron keep one base-select icon, tinted. */
+  .tels-custom-profile select:not(.form-control):not(.custom-select):not(.pgn__form-control)::picker-icon {
+    color: var(--pgn-color-text-base);
+  }
 }
